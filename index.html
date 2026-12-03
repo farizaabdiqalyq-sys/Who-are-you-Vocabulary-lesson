@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1: Who are you? — Interactive Vocabulary</title>
+    <!-- Load Tailwind CSS for responsive utilities and clean styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font for crisp legibility -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom design tokens and interactive state transitions */
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success-bg: #dcfce7;
+            --success-border: #22c55e;
+            --success-text: #15803d;
+            --error-bg: #fee2e2;
+            --error-border: #ef4444;
+            --error-text: #b91c1c;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            body {
+                padding: 1.5rem;
+            }
+        }
+
+        .header-gradient {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        .idiom-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Exercise 1: Interactive Word Chips */
+        .word-chip {
+            border: 2px solid var(--border);
+            background: #f1f5f9;
+            transition: all 0.2s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .word-chip:hover {
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .word-chip.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+        }
+
+        /* Exercise 2: Matching Grid Feedback States */
+        .match-row {
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        .match-row.correct {
+            background: var(--success-bg);
+            border-color: var(--success-border);
+            color: var(--success-text);
+        }
+
+        .match-row.incorrect {
+            background: var(--error-bg);
+            border-color: var(--error-border);
+            color: var(--error-text);
+        }
+
+        /* Exercise 3: Inline Choice Buttons */
+        .choice-btn {
+            border: 1.5px solid #cbd5e1;
+            background: white;
+            transition: all 0.15s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .choice-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .choice-btn.active {
+            background: #e0e7ff;
+            border-color: var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .choice-btn.correct {
+            background: var(--success-bg);
+            border-color: var(--success-border);
+            color: var(--success-text);
+            font-weight: 700;
+        }
+
+        .choice-btn.incorrect {
+            background: var(--error-bg);
+            border-color: var(--error-border);
+            color: var(--error-text);
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<div class="max-w-4xl mx-auto">
+    <!-- Header Section -->
+    <header class="header-gradient text-white p-6 sm:p-8 rounded-2xl mb-6">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-1">Unit 1: Who are you?</h1>
+        <div class="text-indigo-100 font-medium text-base sm:text-lg">Vocabulary: Personality</div>
+        <div class="idiom-box p-3 sm:p-4 rounded-xl italic mt-4 text-sm sm:text-base border border-white/20">
+            "Don't judge a book by its cover." (English idiom from the 19th century)
+        </div>
+    </header>
+
+    <!-- EXERCISE 1: Describing Yourself -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 mb-6 shadow-sm">
+        <h2 class="text-indigo-600 text-lg sm:text-xl font-bold mb-2 flex items-center gap-3">
+            <span class="bg-indigo-600 text-white w-7 h-7 rounded-full inline-flex items-center justify-center text-sm font-bold shrink-0">1</span>
+            Describing Yourself
+        </h2>
+        <p class="text-slate-500 text-sm sm:text-base mb-5">
+            Click on the adjectives in the box that describe your personality. (Click again to deselect).
+        </p>
+        
+        <!-- Word Pool Grid -->
+        <div class="flex flex-wrap gap-2.5 mb-4" id="wordPool" role="group" aria-label="Personality adjectives">
+            <button type="button" class="word-chip px-4 py-2 rounded-full text-sm sm:text-base font-medium cursor-pointer" onclick="toggleChip(this)">ambitious</button>
+            <button type="button" class="word-chip px-4 py-2 rounded-full text-sm sm:text-base font-medium cursor-pointer" onclick="toggleChip(this)">bossy</button>
+            <button type="button" class="word-chip px-4 py-2 rounded-full text-sm sm:text-base font-medium cursor-pointer" onclick="toggleChip(this)">cool</button>
+            <button type="button" class="word-chip px-4 py-2 rounded-full text-sm sm:text-base font-medium cursor-pointer" onclick="toggleChip(this)">friendly</button>
+            <button type="button" class="word-chip px-4 py-2 rounded-full text-sm sm:text-base font-medium cursor-pointer" onclick="toggleChip(this)">funny</button>
+            <button type="button" class="word-chip px-4 py-2 rounded-full text-sm sm:text-base font-medium cursor-pointer" onclick="toggleChip(this)">happy</button>
+            <button type="button" class="word-chip px-4 py-2 rounded-full text-sm sm:text-base font-medium cursor-pointer" onclick="toggleChip(this)">honest</button>
+            <button type="button" class="word-chip px-4 py-2 rounded-full text-sm sm:text-base font-medium cursor-pointer" onclick="toggleChip(this)">intelligent</button>
+            <button type="button" class="word-chip px-4 py-2 rounded-full text-sm sm:text-base font-medium cursor-pointer" onclick="toggleChip(this)">kind</button>
+            <button type="button" class="word-chip px-4 py-2 rounded-full text-sm sm:text-base font-medium cursor-pointer" onclick="toggleChip(this)">moody</button>
+            <button type="button" class="word-chip px-4 py-2 rounded-full text-sm sm:text-base font-medium cursor-pointer" onclick="toggleChip(this)">nice</button>
+            <button type="button" class="word-chip px-4 py-2 rounded-full text-sm sm:text-base font-medium cursor-pointer" onclick="toggleChip(this)">outgoing</button>
+            <button type="button" class="word-chip px-4 py-2 rounded-full text-sm sm:text-base font-medium cursor-pointer" onclick="toggleChip(this)">popular</button>
+            <button type="button" class="word-chip px-4 py-2 rounded-full text-sm sm:text-base font-medium cursor-pointer" onclick="toggleChip(this)">relaxed</button>
+            <button type="button" class="word-chip px-4 py-2 rounded-full text-sm sm:text-base font-medium cursor-pointer" onclick="toggleChip(this)">shy</button>
+        </div>
+
+        <!-- Live Selection Summary -->
+        <div id="selectedSummary" class="text-sm sm:text-base text-indigo-600 font-medium min-h-[1.5rem]">
+            Selected words: none yet
+        </div>
+
+        <!-- Pronunciation Tip Box -->
+        <div class="bg-amber-50 border-l-4 border-amber-400 p-3.5 rounded-r-lg text-sm text-amber-900 mt-4">
+            <strong>Pronunciation tip:</strong> The letter <em>h</em> is pronounced in <strong>happy</strong>, but it is silent in <strong>honest</strong> (just like in <em>hour, honour, hotel, heir</em>).
+        </div>
+    </section>
+
+    <!-- EXERCISE 2: Match the Opposites -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 mb-6 shadow-sm">
+        <h2 class="text-indigo-600 text-lg sm:text-xl font-bold mb-2 flex items-center gap-3">
+            <span class="bg-indigo-600 text-white w-7 h-7 rounded-full inline-flex items-center justify-center text-sm font-bold shrink-0">2</span>
+            Match the Opposites
+        </h2>
+        <p class="text-slate-500 text-sm sm:text-base mb-5">
+            Match the adjectives (1–6) to their opposites (a–f).
+        </p>
+
+        <!-- Responsive 2-column matching grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5" id="matchingGrid">
+            <!-- Row 1: cheerful -> d. miserable -->
+            <div class="match-row flex items-center justify-between p-3 sm:p-3.5 rounded-xl" data-answer="d">
+                <span class="text-sm sm:text-base"><strong>1.</strong> cheerful</span>
+                <select aria-label="Opposite for cheerful" onchange="clearRowStatus(this)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base bg-white cursor-pointer focus:outline-none focus:border-indigo-500">
+                    <option value="">-- choose --</option>
+                    <option value="a">a. unreliable</option>
+                    <option value="b">b. mean</option>
+                    <option value="c">c. lazy</option>
+                    <option value="d">d. miserable</option>
+                    <option value="e">e. irritable</option>
+                    <option value="f">f. nasty</option>
+                </select>
+            </div>
+
+            <!-- Row 2: hard-working -> c. lazy -->
+            <div class="match-row flex items-center justify-between p-3 sm:p-3.5 rounded-xl" data-answer="c">
+                <span class="text-sm sm:text-base"><strong>2.</strong> hard-working</span>
+                <select aria-label="Opposite for hard-working" onchange="clearRowStatus(this)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base bg-white cursor-pointer focus:outline-none focus:border-indigo-500">
+                    <option value="">-- choose --</option>
+                    <option value="a">a. unreliable</option>
+                    <option value="b">b. mean</option>
+                    <option value="c">c. lazy</option>
+                    <option value="d">d. miserable</option>
+                    <option value="e">e. irritable</option>
+                    <option value="f">f. nasty</option>
+                </select>
+            </div>
+
+            <!-- Row 3: calm -> e. irritable -->
+            <div class="match-row flex items-center justify-between p-3 sm:p-3.5 rounded-xl" data-answer="e">
+                <span class="text-sm sm:text-base"><strong>3.</strong> calm</span>
+                <select aria-label="Opposite for calm" onchange="clearRowStatus(this)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base bg-white cursor-pointer focus:outline-none focus:border-indigo-500">
+                    <option value="">-- choose --</option>
+                    <option value="a">a. unreliable</option>
+                    <option value="b">b. mean</option>
+                    <option value="c">c. lazy</option>
+                    <option value="d">d. miserable</option>
+                    <option value="e">e. irritable</option>
+                    <option value="f">f. nasty</option>
+                </select>
+            </div>
+
+            <!-- Row 4: pleasant -> f. nasty -->
+            <div class="match-row flex items-center justify-between p-3 sm:p-3.5 rounded-xl" data-answer="f">
+                <span class="text-sm sm:text-base"><strong>4.</strong> pleasant</span>
+                <select aria-label="Opposite for pleasant" onchange="clearRowStatus(this)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base bg-white cursor-pointer focus:outline-none focus:border-indigo-500">
+                    <option value="">-- choose --</option>
+                    <option value="a">a. unreliable</option>
+                    <option value="b">b. mean</option>
+                    <option value="c">c. lazy</option>
+                    <option value="d">d. miserable</option>
+                    <option value="e">e. irritable</option>
+                    <option value="f">f. nasty</option>
+                </select>
+            </div>
+
+            <!-- Row 5: reliable -> a. unreliable -->
+            <div class="match-row flex items-center justify-between p-3 sm:p-3.5 rounded-xl" data-answer="a">
+                <span class="text-sm sm:text-base"><strong>5.</strong> reliable</span>
+                <select aria-label="Opposite for reliable" onchange="clearRowStatus(this)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base bg-white cursor-pointer focus:outline-none focus:border-indigo-500">
+                    <option value="">-- choose --</option>
+                    <option value="a">a. unreliable</option>
+                    <option value="b">b. mean</option>
+                    <option value="c">c. lazy</option>
+                    <option value="d">d. miserable</option>
+                    <option value="e">e. irritable</option>
+                    <option value="f">f. nasty</option>
+                </select>
+            </div>
+
+            <!-- Row 6: generous -> b. mean -->
+            <div class="match-row flex items-center justify-between p-3 sm:p-3.5 rounded-xl" data-answer="b">
+                <span class="text-sm sm:text-base"><strong>6.</strong> generous</span>
+                <select aria-label="Opposite for generous" onchange="clearRowStatus(this)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm sm:text-base bg-white cursor-pointer focus:outline-none focus:border-indigo-500">
+                    <option value="">-- choose --</option>
+                    <option value="a">a. unreliable</option>
+                    <option value="b">b. mean</option>
+                    <option value="c">c. lazy</option>
+                    <option value="d">d. miserable</option>
+                    <option value="e">e. irritable</option>
+                    <option value="f">f. nasty</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Controls & Score -->
+        <div class="mt-5 flex items-center gap-3 flex-wrap">
+            <button type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm sm:text-base transition cursor-pointer shadow-sm" onclick="checkEx2()">Check Answers</button>
+            <button type="button" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-sm sm:text-base transition cursor-pointer" onclick="resetEx2()">Reset</button>
+            <span class="font-semibold text-sm sm:text-base ml-1" id="scoreEx2" aria-live="polite"></span>
+        </div>
+    </section>
+
+    <!-- EXERCISE 3: Choose the Correct Option -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 mb-6 shadow-sm">
+        <h2 class="text-indigo-600 text-lg sm:text-xl font-bold mb-2 flex items-center gap-3">
+            <span class="bg-indigo-600 text-white w-7 h-7 rounded-full inline-flex items-center justify-center text-sm font-bold shrink-0">3</span>
+            Choose the Correct Option
+        </h2>
+        <p class="text-slate-500 text-sm sm:text-base mb-4">
+            Click on the correct adjective in each sentence.
+        </p>
+
+        <ul class="divide-y divide-slate-200" id="sentenceList">
+            <li class="sentence-item py-3.5 leading-loose text-sm sm:text-base" data-correct="active">
+                1. I'm 
+                <button type="button" class="choice-btn px-2.5 py-1 mx-0.5 rounded-lg font-medium cursor-pointer" onclick="selectChoice(this)">active</button> / 
+                <button type="button" class="choice-btn px-2.5 py-1 mx-0.5 rounded-lg font-medium cursor-pointer" onclick="selectChoice(this)">lazy</button> 
+                at the weekend. I usually do sport and go out with friends.
+            </li>
+            <li class="sentence-item py-3.5 leading-loose text-sm sm:text-base" data-correct="nervous">
+                2. He's 
+                <button type="button" class="choice-btn px-2.5 py-1 mx-0.5 rounded-lg font-medium cursor-pointer" onclick="selectChoice(this)">confident</button> / 
+                <button type="button" class="choice-btn px-2.5 py-1 mx-0.5 rounded-lg font-medium cursor-pointer" onclick="selectChoice(this)">nervous</button> 
+                about giving presentations because he doesn't like making mistakes.
+            </li>
+            <li class="sentence-item py-3.5 leading-loose text-sm sm:text-base" data-correct="sociable">
+                3. She's very 
+                <button type="button" class="choice-btn px-2.5 py-1 mx-0.5 rounded-lg font-medium cursor-pointer" onclick="selectChoice(this)">sociable</button> / 
+                <button type="button" class="choice-btn px-2.5 py-1 mx-0.5 rounded-lg font-medium cursor-pointer" onclick="selectChoice(this)">shy</button> 
+                and has a lot of friends.
+            </li>
+            <li class="sentence-item py-3.5 leading-loose text-sm sm:text-base" data-correct="easy-going">
+                4. Our coach is 
+                <button type="button" class="choice-btn px-2.5 py-1 mx-0.5 rounded-lg font-medium cursor-pointer" onclick="selectChoice(this)">serious</button> / 
+                <button type="button" class="choice-btn px-2.5 py-1 mx-0.5 rounded-lg font-medium cursor-pointer" onclick="selectChoice(this)">easy-going</button> 
+                and lets us listen to music before basketball practice.
+            </li>
+            <li class="sentence-item py-3.5 leading-loose text-sm sm:text-base" data-correct="hard-working">
+                5. Carl is very 
+                <button type="button" class="choice-btn px-2.5 py-1 mx-0.5 rounded-lg font-medium cursor-pointer" onclick="selectChoice(this)">hard-working</button> / 
+                <button type="button" class="choice-btn px-2.5 py-1 mx-0.5 rounded-lg font-medium cursor-pointer" onclick="selectChoice(this)">talented</button>. 
+                He isn't the best, but he really wants to succeed.
+            </li>
+            <li class="sentence-item py-3.5 leading-loose text-sm sm:text-base" data-correct="loud">
+                6. Louis is really 
+                <button type="button" class="choice-btn px-2.5 py-1 mx-0.5 rounded-lg font-medium cursor-pointer" onclick="selectChoice(this)">loud</button> / 
+                <button type="button" class="choice-btn px-2.5 py-1 mx-0.5 rounded-lg font-medium cursor-pointer" onclick="selectChoice(this)">quiet</button>. 
+                You always know when he's in a room!
+            </li>
+            <li class="sentence-item py-3.5 leading-loose text-sm sm:text-base" data-correct="funny">
+                7. Maria's very 
+                <button type="button" class="choice-btn px-2.5 py-1 mx-0.5 rounded-lg font-medium cursor-pointer" onclick="selectChoice(this)">honest</button> / 
+                <button type="button" class="choice-btn px-2.5 py-1 mx-0.5 rounded-lg font-medium cursor-pointer" onclick="selectChoice(this)">funny</button> 
+                – she always makes her classmates laugh.
+            </li>
+            <li class="sentence-item py-3.5 leading-loose text-sm sm:text-base" data-correct="kind">
+                8. Sam usually helps his little sister with her homework. He's very 
+                <button type="button" class="choice-btn px-2.5 py-1 mx-0.5 rounded-lg font-medium cursor-pointer" onclick="selectChoice(this)">nasty</button> / 
+                <button type="button" class="choice-btn px-2.5 py-1 mx-0.5 rounded-lg font-medium cursor-pointer" onclick="selectChoice(this)">kind</button>.
+            </li>
+        </ul>
+
+        <!-- Controls & Score -->
+        <div class="mt-5 flex items-center gap-3 flex-wrap">
+            <button type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm sm:text-base transition cursor-pointer shadow-sm" onclick="checkEx3()">Check Answers</button>
+            <button type="button" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-sm sm:text-base transition cursor-pointer" onclick="resetEx3()">Reset</button>
+            <span class="font-semibold text-sm sm:text-base ml-1" id="scoreEx3" aria-live="polite"></span>
+        </div>
+    </section>
+
+    <!-- EXERCISE 4: Collaboration & Writing -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 mb-6 shadow-sm">
+        <h2 class="text-indigo-600 text-lg sm:text-xl font-bold mb-2 flex items-center gap-3">
+            <span class="bg-indigo-600 text-white w-7 h-7 rounded-full inline-flex items-center justify-center text-sm font-bold shrink-0">4</span>
+            Collaboration & Writing
+        </h2>
+        <p class="text-slate-500 text-sm sm:text-base mb-4">
+            Think of a famous person. Write a short paragraph describing their personality, job, and nationality. 
+            Use modifiers like <strong>very</strong>, <strong>really</strong>, or <strong>quite</strong> before adjectives (e.g., <em>"This person is very talented and sociable, but quite unreliable."</em>).
+        </p>
+
+        <textarea id="writingArea" rows="5" placeholder="Write your description here..." oninput="updateWordCount()" class="w-full p-3.5 border border-slate-300 rounded-xl text-sm sm:text-base focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition resize-y"></textarea>
+        <div class="flex justify-between items-center mt-2">
+            <button type="button" onclick="clearWriting()" class="text-xs sm:text-sm text-slate-400 hover:text-slate-600 transition cursor-pointer">Clear text</button>
+            <div class="text-xs sm:text-sm text-slate-500 font-medium" id="wordCounter">Words: 0</div>
+        </div>
+    </section>
+</div>
+
+<script>
+    /**
+     * Exercise 1: Toggle word chip selection and update the live summary list
+     */
+    function toggleChip(element) {
+        try {
+            element.classList.toggle('selected');
+            const selected = Array.from(document.querySelectorAll('.word-chip.selected'))
+                .map(el => el.textContent.trim());
+            const summary = document.getElementById('selectedSummary');
+            summary.textContent = selected.length > 0 
+                ? `Selected words (${selected.length}): ${selected.join(', ')}`
+                : 'Selected words: none yet';
+        } catch (error) {
+            console.error('Error toggling word chip:', error);
+        }
+    }
+
+    /**
+     * Exercise 2: Clear validation styling when a student changes a dropdown selection
+     */
+    function clearRowStatus(selectEl) {
+        const row = selectEl.closest('.match-row');
+        if (row) {
+            row.classList.remove('correct', 'incorrect');
+        }
+    }
+
+    /**
+     * Exercise 2: Grade dropdown matches against Teacher's Book answer keys
+     * Keys: 1-d, 2-c, 3-e, 4-f, 5-a, 6-b
+     */
+    function checkEx2() {
+        try {
+            const rows = document.querySelectorAll('#matchingGrid .match-row');
+            let score = 0;
+
+            rows.forEach(row => {
+                const correctAnswer = row.getAttribute('data-answer');
+                const select = row.querySelector('select');
+                row.classList.remove('correct', 'incorrect');
+
+                if (select.value === correctAnswer) {
+                    row.classList.add('correct');
+                    score++;
+                } else {
+                    row.classList.add('incorrect');
+                }
+            });
+
+            const scoreDisplay = document.getElementById('scoreEx2');
+            scoreDisplay.textContent = `Score: ${score} / ${rows.length}`;
+            scoreDisplay.style.color = score === rows.length ? 'var(--success-text)' : 'var(--text)';
+        } catch (error) {
+            console.error('Error checking Exercise 2:', error);
+        }
+    }
+
+    /**
+     * Exercise 2: Reset all dropdowns and feedback states
+     */
+    function resetEx2() {
+        const rows = document.querySelectorAll('#matchingGrid .match-row');
+        rows.forEach(row => {
+            row.classList.remove('correct', 'incorrect');
+            row.querySelector('select').value = '';
+        });
+        document.getElementById('scoreEx2').textContent = '';
+    }
+
+    /**
+     * Exercise 3: Handle inline option selection
+     */
+    function selectChoice(btn) {
+        const item = btn.closest('.sentence-item');
+        if (!item) return;
+        const buttons = item.querySelectorAll('.choice-btn');
+        buttons.forEach(b => {
+            b.classList.remove('active', 'correct', 'incorrect');
+        });
+        btn.classList.add('active');
+    }
+
+    /**
+     * Exercise 3: Grade selected options against Teacher's Book answer keys
+     * Keys: 1 active, 2 nervous, 3 sociable, 4 easy-going, 5 hard-working, 6 loud, 7 funny, 8 kind
+     */
+    function checkEx3() {
+        try {
+            const items = document.querySelectorAll('#sentenceList .sentence-item');
+            let score = 0;
+
+            items.forEach(item => {
+                const correctWord = item.getAttribute('data-correct');
+                const buttons = item.querySelectorAll('.choice-btn');
+                const activeBtn = item.querySelector('.choice-btn.active');
+
+                buttons.forEach(b => b.classList.remove('correct', 'incorrect'));
+
+                if (activeBtn) {
+                    if (activeBtn.textContent.trim() === correctWord) {
+                        activeBtn.classList.add('correct');
+                        score++;
+                    } else {
+                        activeBtn.classList.add('incorrect');
+                    }
+                }
+            });
+
+            const scoreDisplay = document.getElementById('scoreEx3');
+            scoreDisplay.textContent = `Score: ${score} / ${items.length}`;
+            scoreDisplay.style.color = score === items.length ? 'var(--success-text)' : 'var(--text)';
+        } catch (error) {
+            console.error('Error checking Exercise 3:', error);
+        }
+    }
+
+    /**
+     * Exercise 3: Reset all inline option buttons and score display
+     */
+    function resetEx3() {
+        const buttons = document.querySelectorAll('#sentenceList .choice-btn');
+        buttons.forEach(b => b.classList.remove('active', 'correct', 'incorrect'));
+        document.getElementById('scoreEx3').textContent = '';
+    }
+
+    /**
+     * Exercise 4: Live word counter for the writing prompt
+     */
+    function updateWordCount() {
+        const text = document.getElementById('writingArea').value.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        document.getElementById('wordCounter').textContent = `Words: ${words}`;
+    }
+
+    /**
+     * Exercise 4: Clear writing textarea
+     */
+    function clearWriting() {
+        const area = document.getElementById('writingArea');
+        area.value = '';
+        updateWordCount();
+    }
+</script>
+
+</body>
+</html>
